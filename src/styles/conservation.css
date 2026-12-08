@@ -1,0 +1,99 @@
+/* ==========================================================================
+   THEME: Nature Conservation — shadcn OKLCH tokens
+   ========================================================================== */
+
+:root[data-theme="conservation"] {
+  --font-sans: "Plus Jakarta Sans", "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Newsreader", "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius: 1rem;
+
+  --background: oklch(0.974 0.007 115.7);
+  --foreground: oklch(0.235 0.029 150.4);
+  --card: oklch(1 0 89.9);
+  --card-foreground: oklch(0.235 0.029 150.4);
+  --popover: oklch(1 0 89.9);
+  --popover-foreground: oklch(0.235 0.029 150.4);
+  --primary: oklch(0.396 0.078 158);
+  --primary-foreground: oklch(0.974 0.007 115.7);
+  --primary-dark: oklch(0.244 0.057 157.668);
+  --primary-dark-foreground: oklch(0.974 0.007 115.7);
+  --secondary: oklch(0.945 0.014 134.9);
+  --secondary-foreground: oklch(0.235 0.029 150.4);
+  --muted: oklch(0.945 0.014 134.9);
+  --muted-foreground: oklch(0.433 0.032 151.6);
+  --accent: oklch(0.945 0.014 134.9);
+  --accent-foreground: oklch(0.235 0.029 150.4);
+  --destructive: oklch(0.577 0.215 27.3);
+  --destructive-foreground: oklch(1 0 89.9);
+  --border: oklch(0.886 0.021 140.9);
+  --input: oklch(0.886 0.021 140.9);
+  --ring: oklch(0.396 0.078 158);
+  --chart-1: oklch(0.396 0.078 158);
+  --chart-2: oklch(0.55 0.1 160);
+  --chart-3: oklch(0.7 0.12 70);
+  --chart-4: oklch(0.5 0.08 150);
+  --chart-5: oklch(0.433 0.032 151.6);
+}
+
+:root[data-theme="conservation"].dark,
+:root[data-theme="conservation"][data-mode="dark"] {
+  --background: oklch(0.181 0.017 152.1);
+  --foreground: oklch(0.957 0.013 141.8);
+  --card: oklch(0.228 0.025 153.8);
+  --card-foreground: oklch(0.957 0.013 141.8);
+  --popover: oklch(0.228 0.025 153.8);
+  --popover-foreground: oklch(0.957 0.013 141.8);
+  --primary: oklch(0.773 0.153 163.2);
+  --primary-foreground: oklch(0.211 0.041 157.9);
+  --primary-dark: oklch(0.65 0.153 163.2);
+  --primary-dark-foreground: oklch(0.211 0.041 157.9);
+  --secondary: oklch(0.274 0.032 153.2);
+  --secondary-foreground: oklch(0.957 0.013 141.8);
+  --muted: oklch(0.274 0.032 153.2);
+  --muted-foreground: oklch(0.691 0.038 151.4);
+  --accent: oklch(0.274 0.032 153.2);
+  --accent-foreground: oklch(0.957 0.013 141.8);
+  --destructive: oklch(0.637 0.208 25.3);
+  --destructive-foreground: oklch(0.173 0.032 20.8);
+  --border: oklch(0.318 0.038 152.8);
+  --input: oklch(0.318 0.038 152.8);
+  --ring: oklch(0.773 0.153 163.2);
+  --chart-1: oklch(0.773 0.153 163.2);
+  --chart-2: oklch(0.85 0.14 90);
+  --chart-3: oklch(0.65 0.12 160);
+  --chart-4: oklch(0.55 0.1 150);
+  --chart-5: oklch(0.691 0.038 151.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="conservation"]:not([data-mode="light"]):not(.light) {
+    --background: oklch(0.181 0.017 152.1);
+    --foreground: oklch(0.957 0.013 141.8);
+    --card: oklch(0.228 0.025 153.8);
+    --card-foreground: oklch(0.957 0.013 141.8);
+    --popover: oklch(0.228 0.025 153.8);
+    --popover-foreground: oklch(0.957 0.013 141.8);
+    --primary: oklch(0.773 0.153 163.2);
+    --primary-foreground: oklch(0.211 0.041 157.9);
+    --primary-dark: oklch(0.65 0.153 163.2);
+    --primary-dark-foreground: oklch(0.211 0.041 157.9);
+    --secondary: oklch(0.274 0.032 153.2);
+    --secondary-foreground: oklch(0.957 0.013 141.8);
+    --muted: oklch(0.274 0.032 153.2);
+    --muted-foreground: oklch(0.691 0.038 151.4);
+    --accent: oklch(0.274 0.032 153.2);
+    --accent-foreground: oklch(0.957 0.013 141.8);
+    --destructive: oklch(0.637 0.208 25.3);
+    --destructive-foreground: oklch(0.173 0.032 20.8);
+    --border: oklch(0.318 0.038 152.8);
+    --input: oklch(0.318 0.038 152.8);
+    --ring: oklch(0.773 0.153 163.2);
+    --chart-1: oklch(0.773 0.153 163.2);
+    --chart-2: oklch(0.85 0.14 90);
+    --chart-3: oklch(0.65 0.12 160);
+    --chart-4: oklch(0.55 0.1 150);
+    --chart-5: oklch(0.691 0.038 151.4);
+  }
+}

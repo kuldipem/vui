@@ -1,0 +1,111 @@
+{
+  "name": "@vedhaslabs/ui",
+  "version": "1.1.0",
+  "description": "Theme-aware shadcn/Radix UI primitives and section layouts for React 19 + Tailwind CSS v4.",
+  "keywords": [
+    "components",
+    "design-system",
+    "radix",
+    "react",
+    "shadcn",
+    "tailwindcss",
+    "ui"
+  ],
+  "homepage": "https://github.com/kuldipem/vui",
+  "bugs": {
+    "url": "https://github.com/kuldipem/vui/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Kuldip Pipaliya",
+    "email": "kuldipem@gmail.com",
+    "url": "https://kuldippipaliya.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kuldipem/vui.git"
+  },
+  "files": [
+    "dist",
+    "src/globals.css",
+    "src/styles",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./globals.css": "./src/globals.css",
+    "./tokens.css": "./src/styles/tokens.css",
+    "./themes.css": "./src/styles/themes.css",
+    "./developer.css": "./src/styles/developer.css",
+    "./conservation.css": "./src/styles/conservation.css",
+    "./pipaliya.css": "./src/styles/pipaliya.css",
+    "./portfolio.css": "./src/styles/portfolio.css"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./globals.css": "./src/globals.css",
+      "./tokens.css": "./src/styles/tokens.css",
+      "./themes.css": "./src/styles/themes.css",
+      "./developer.css": "./src/styles/developer.css",
+      "./conservation.css": "./src/styles/conservation.css",
+      "./pipaliya.css": "./src/styles/pipaliya.css",
+      "./portfolio.css": "./src/styles/portfolio.css"
+    },
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "prepack": "pnpm run build",
+    "test": "vp test",
+    "verify-pack": "node ./scripts/verify-pack.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@radix-ui/react-slot": "^1.2.0",
+    "@vedhaslabs/hooks": "^1.0.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cn": "^0.5.2",
+    "embla-carousel-react": "^8.6.0",
+    "lucide-react": "^0.511.0",
+    "next-themes": "^0.4.6",
+    "radix-ui": "^1.8.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.3.0"
+  },
+  "devDependencies": {
+    "@iconify-json/material-symbols": "^1.2.101",
+    "@storybook/addon-a11y": "11.0.0-rc.3",
+    "@storybook/addon-docs": "11.0.0-rc.3",
+    "@storybook/react": "11.0.0-rc.3",
+    "@storybook/react-vite": "11.0.0-rc.3",
+    "@svgr/core": "^8.1.0",
+    "@svgr/plugin-jsx": "^8.1.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "addon-storybook-sync": "0.1.0",
+    "jsdom": "^27.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "storybook": "11.0.0-rc.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.0",
+    "unplugin-icons": "^24.0.0",
+    "vite-plus": "1.7.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

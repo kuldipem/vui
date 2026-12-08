@@ -1,0 +1,74 @@
+import { cva } from "class-variance-authority";
+
+import type { VariantProps } from "class-variance-authority";
+import type React from "react";
+
+export const accordionRootVariants = cva("group/accordion flex flex-col", {
+  variants: {
+    variant: {
+      default: "",
+      card: "space-y-3",
+      bordered: "space-y-3",
+      surface: "space-y-3",
+    },
+  },
+  defaultVariants: {
+    variant: "card",
+  },
+});
+
+export const accordionItemVariants = cva(
+  "group-data-[variant=bordered]/accordion:overflow-hidden group-data-[variant=bordered]/accordion:rounded-xl group-data-[variant=bordered]/accordion:border group-data-[variant=bordered]/accordion:border-border/60 group-data-[variant=bordered]/accordion:last:border-b group-data-[variant=bordered]/accordion:bg-background group-data-[variant=bordered]/accordion:transition-colors group-data-[variant=card]/accordion:overflow-hidden group-data-[variant=card]/accordion:rounded-xl group-data-[variant=card]/accordion:border group-data-[variant=card]/accordion:border-border group-data-[variant=card]/accordion:last:border-b group-data-[variant=card]/accordion:bg-card group-data-[variant=card]/accordion:transition-all group-data-[variant=default]/accordion:border-b group-data-[variant=default]/accordion:border-border group-data-[variant=surface]/accordion:overflow-hidden group-data-[variant=surface]/accordion:rounded-xl group-data-[variant=surface]/accordion:border-b-0 group-data-[variant=surface]/accordion:bg-muted/60 group-data-[variant=surface]/accordion:transition-colors group-data-[variant=default]/accordion:last:border-b-0",
+  {
+    variants: {
+      variant: {
+        default: "border-b border-border last:border-b-0",
+        card: "overflow-hidden rounded-xl border border-border bg-card transition-all last:border-b",
+        bordered:
+          "overflow-hidden rounded-xl border border-border/60 bg-background transition-colors last:border-b",
+        surface: "overflow-hidden rounded-xl border-b-0 bg-muted/60 transition-colors",
+      },
+    },
+  },
+);
+
+export const accordionTriggerVariants = cva(
+  "group-data-[variant=bordered]/accordion:p-4 group-data-[variant=bordered]/accordion:font-mono group-data-[variant=bordered]/accordion:text-xs group-data-[variant=bordered]/accordion:font-bold group-data-[variant=bordered]/accordion:text-foreground group-data-[variant=card]/accordion:p-5 group-data-[variant=card]/accordion:font-mono group-data-[variant=card]/accordion:text-sm group-data-[variant=card]/accordion:font-bold group-data-[variant=card]/accordion:text-foreground group-data-[variant=default]/accordion:py-4 group-data-[variant=default]/accordion:font-medium group-data-[variant=default]/accordion:text-foreground group-data-[variant=surface]/accordion:p-4 group-data-[variant=surface]/accordion:font-mono group-data-[variant=surface]/accordion:text-sm group-data-[variant=surface]/accordion:font-bold group-data-[variant=surface]/accordion:text-foreground group-data-[variant=bordered]/accordion:hover:text-primary group-data-[variant=bordered]/accordion:hover:no-underline group-data-[variant=card]/accordion:hover:bg-muted/40 group-data-[variant=card]/accordion:hover:no-underline group-data-[variant=default]/accordion:hover:underline group-data-[variant=surface]/accordion:hover:bg-muted group-data-[variant=surface]/accordion:hover:no-underline group-data-[variant=bordered]/accordion:sm:text-sm group-data-[variant=card]/accordion:sm:text-base",
+  {
+    variants: {
+      variant: {
+        default: "py-4 font-medium text-foreground hover:underline",
+        card: "p-5 font-mono text-sm font-bold text-foreground hover:bg-muted/40 hover:no-underline sm:text-base",
+        bordered:
+          "p-4 font-mono text-xs font-bold text-foreground hover:text-primary hover:no-underline sm:text-sm",
+        surface:
+          "p-4 font-mono text-sm font-bold text-foreground hover:bg-muted hover:no-underline",
+      },
+    },
+  },
+);
+
+export const accordionContentVariants = cva(
+  "text-sm leading-relaxed text-muted-foreground group-data-[variant=bordered]/accordion:border-t group-data-[variant=bordered]/accordion:border-border/60 group-data-[variant=bordered]/accordion:bg-background group-data-[variant=bordered]/accordion:px-4 group-data-[variant=bordered]/accordion:py-3 group-data-[variant=bordered]/accordion:text-xs group-data-[variant=card]/accordion:border-t group-data-[variant=card]/accordion:border-border/60 group-data-[variant=card]/accordion:bg-muted/20 group-data-[variant=card]/accordion:px-5 group-data-[variant=card]/accordion:py-4 group-data-[variant=default]/accordion:pt-0 group-data-[variant=default]/accordion:pb-4 group-data-[variant=surface]/accordion:px-4 group-data-[variant=surface]/accordion:pt-1 group-data-[variant=surface]/accordion:pb-4 group-data-[variant=bordered]/accordion:sm:text-sm",
+  {
+    variants: {
+      variant: {
+        default: "pt-0 pb-4",
+        card: "border-t border-border/60 bg-muted/20 px-5 py-4",
+        bordered: "border-t border-border/60 bg-background px-4 py-3 text-xs sm:text-sm",
+        surface: "px-4 pt-1 pb-4",
+      },
+    },
+  },
+);
+
+export type AccordionVariantProps = VariantProps<typeof accordionRootVariants>;
+export type AccordionVariant = NonNullable<AccordionVariantProps["variant"]>;
+export type AccordionType = "single" | "multiple";
+
+export interface FaqItem {
+  id?: string;
+  question: React.ReactNode;
+  answer: React.ReactNode;
+  icon?: React.ReactNode;
+}
