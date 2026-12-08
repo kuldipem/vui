@@ -25,16 +25,35 @@ const config: StorybookConfig = {
   viteFinal: async (viteConfig) => {
     const alias = viteConfig.resolve?.alias;
     const uiSrc = path.resolve(__dirname, "../src");
+    // Storybook bundles workspace source. `dist/` is gitignored, and Rolldown
+    // does not resolve the hooks `import` export condition on a clean install.
+    // The longer subpath alias must be listed first so it is not prefix-matched
+    // by `@vedhaslabs/hooks`.
+    const hooksSrc = path.resolve(__dirname, "../../hooks/src");
+    const hooksAliases = {
+      "@vedhaslabs/hooks/react": path.join(hooksSrc, "react/index.ts"),
+      "@vedhaslabs/hooks": path.join(hooksSrc, "index.ts"),
+    };
+
+    const baseAliases = Array.isArray(alias)
+      ? alias
+      : alias && typeof alias === "object"
+        ? Object.entries(alias).map(([find, replacement]) => ({ find, replacement }))
+        : [];
 
     viteConfig.resolve = viteConfig.resolve || {};
-    if (Array.isArray(alias)) {
-      viteConfig.resolve.alias = [...alias, { find: "@", replacement: uiSrc }];
-    } else {
-      const baseAlias = alias && typeof alias === "object" ? alias : {};
-      viteConfig.resolve.alias = Object.assign({}, baseAlias, {
-        "@": uiSrc,
-      });
-    }
+    viteConfig.resolve.alias = [
+      { find: "@vedhaslabs/hooks/react", replacement: hooksAliases["@vedhaslabs/hooks/react"] },
+      { find: "@vedhaslabs/hooks", replacement: hooksAliases["@vedhaslabs/hooks"] },
+      ...baseAliases,
+      { find: "@", replacement: uiSrc },
+    ];
+
+    const repoRoot = path.resolve(__dirname, "../../..");
+    viteConfig.server = viteConfig.server || {};
+    const allow = new Set(viteConfig.server.fs?.allow ?? []);
+    allow.add(repoRoot);
+    viteConfig.server.fs = { ...viteConfig.server.fs, allow: [...allow] };
 
     viteConfig.plugins = viteConfig.plugins || [];
     viteConfig.plugins.push(

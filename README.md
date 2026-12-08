@@ -1,8 +1,15 @@
 # `@vedhaslabs/ui`
 
+[![npm version](https://img.shields.io/npm/v/@vedhaslabs/ui?logo=npm&logoColor=white)](https://www.npmjs.com/package/@vedhaslabs/ui)
+[![Storybook](https://img.shields.io/badge/Storybook-vedhaslabs--ui.netlify.app-FF4785?logo=storybook&logoColor=white)](https://vedhaslabs-ui.netlify.app)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
+
 Theme-aware React UI primitives and section layouts built on shadcn/Radix. ESM-only. Targets **React 19**, **Tailwind CSS v4**, and Vite/Astro apps.
 
-> Next.js App Router (`"use client"` preservation in the published bundle) is a follow-up; prefer Vite or Astro islands for now.
+> **Next.js App Router support is planned.** It is not supported yet. The published bundle does not preserve `"use client"` directives, so don't import this package from a Next.js App Router project. Vite and Astro React islands work today.
+
+Storybook (theme toolbar: `pipaliya`, `developer`, `conservation`, plus light/dark): https://vedhaslabs-ui.netlify.app
 
 ## Install
 
@@ -84,8 +91,27 @@ Workspace consumers resolve TypeScript source via package `exports` (no build re
 ```bash
 pnpm --filter @vedhaslabs/ui build
 pnpm --filter @vedhaslabs/ui test
+pnpm --filter @vedhaslabs/ui verify-pack
 pnpm --filter @vedhaslabs/ui storybook
+pnpm --filter @vedhaslabs/ui build-storybook
 ```
+
+### Storybook on Netlify
+
+Config is the repo-root [`netlify.toml`](../../netlify.toml). Netlify reads it when the site's base directory is the repository root. Leave the package directory unset.
+
+| Setting           | Value                                                                            |
+| ----------------- | -------------------------------------------------------------------------------- |
+| Repository        | `kuldipem/VL`                                                                    |
+| Site name         | `vedhaslabs-ui` (URL https://vedhaslabs-ui.netlify.app)                          |
+| Base directory    | repository root (`.` in `netlify.toml`)                                          |
+| Package directory | unset                                                                            |
+| Build command     | `pnpm install --frozen-lockfile && pnpm --filter @vedhaslabs/ui build-storybook` |
+| Publish directory | `packages/ui/storybook-static`                                                   |
+| Node              | 22 (`NODE_VERSION`)                                                              |
+| pnpm              | 12.21.0 (`PNPM_VERSION`, same as root `packageManager`)                          |
+
+A build is skipped when `packages/ui`, `packages/hooks`, the lockfile, the workspace catalog, the root `package.json`, and `netlify.toml` are unchanged since the last successful deploy. `build-storybook` writes to `packages/ui/storybook-static`.
 
 ### Adding a shadcn component (maintainers)
 

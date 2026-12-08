@@ -71,6 +71,63 @@ try {
     process.exit(1);
   }
 
+  const dependencyText = JSON.stringify(pkg.dependencies ?? {});
+  if (dependencyText.includes("catalog:") || dependencyText.includes("workspace:")) {
+    console.error("verify-pack: packed dependencies still use catalog: or workspace:");
+    process.exit(1);
+  }
+
+  const requiredKeywords = [
+    "component-library",
+    "design-system",
+    "radix-ui",
+    "react",
+    "shadcn-ui",
+    "storybook",
+    "tailwindcss",
+    "typescript",
+  ];
+  const keywords = new Set(pkg.keywords ?? []);
+  for (const keyword of requiredKeywords) {
+    if (!keywords.has(keyword)) {
+      console.error(`verify-pack: missing keyword ${keyword}`);
+      process.exit(1);
+    }
+  }
+
+  if (pkg.license !== "MIT") {
+    console.error("verify-pack: expected license MIT, got", pkg.license);
+    process.exit(1);
+  }
+  if (pkg.author?.email !== "kuldipem@gmail.com") {
+    console.error("verify-pack: expected author email kuldipem@gmail.com");
+    process.exit(1);
+  }
+  if (pkg.repository?.directory !== "packages/ui") {
+    console.error("verify-pack: expected repository.directory packages/ui");
+    process.exit(1);
+  }
+  if (!pkg.homepage || !pkg.bugs?.url) {
+    console.error("verify-pack: homepage and bugs.url are required");
+    process.exit(1);
+  }
+  if (pkg.exports?.["./globals.css"] !== "./src/globals.css") {
+    console.error("verify-pack: exports['./globals.css'] must be ./src/globals.css");
+    process.exit(1);
+  }
+  if (!String(pkg.peerDependencies?.react ?? "").startsWith("^19")) {
+    console.error("verify-pack: expected peerDependencies.react ^19");
+    process.exit(1);
+  }
+  if (!String(pkg.peerDependencies?.["react-dom"] ?? "").startsWith("^19")) {
+    console.error("verify-pack: expected peerDependencies.react-dom ^19");
+    process.exit(1);
+  }
+  if (!String(pkg.peerDependencies?.tailwindcss ?? "").startsWith("^4")) {
+    console.error("verify-pack: expected peerDependencies.tailwindcss ^4");
+    process.exit(1);
+  }
+
   console.log("verify-pack: ok");
   console.log(`  tarball: ${tarball}`);
   console.log(`  @vedhaslabs/hooks: ${pkg.dependencies["@vedhaslabs/hooks"]}`);
