@@ -65,6 +65,29 @@ const config: StorybookConfig = {
     );
     return viteConfig;
   },
+  storySorts: [
+    {
+      order: [
+        "Theming",
+        "UI",
+        ["Actions", "Forms", "Data Display", "Feedback", "Navigation", "Overlays", "Layout"],
+        "Sections",
+        [
+          "PageContainer",
+          "PageSection",
+          "PageSectionWithTitle",
+          "PageHeroSection",
+          "PageCtaSection",
+          "PageQuoteSection",
+          "Accessories",
+        ],
+        "Patterns",
+        ["Cards", "Grids & Layouts", "Interactive"],
+        "Reader",
+        ["ReaderShell", "ReaderToolbar", "ExecutiveSummaryCard"],
+      ],
+    },
+  ],
 };
 
 export default config;
