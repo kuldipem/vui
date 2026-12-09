@@ -8,20 +8,77 @@ import { AccordionTrigger } from "./AccordionTrigger";
 import type { AccordionType, AccordionVariant, FaqItem } from "./types";
 import type React from "react";
 
+/**
+ * Props for {@link FaqAccordion}.
+ */
 export interface FaqAccordionProps {
+  /**
+   * Ordered list of FAQ entries (`FaqItem`) rendered as `AccordionItem` sections.
+   */
   items: readonly FaqItem[];
+  /**
+   * Selection mode forwarded to `AccordionRoot`: `"single"` allows one expanded item at a time; `"multiple"` allows several.
+   *
+   * @default "single"
+   */
   type?: AccordionType;
+  /**
+   * Zero-based index (or array of indices when `type` is `"multiple"`) of FAQ items expanded on initial render, or `null` for all collapsed.
+   *
+   * @default null
+   */
   defaultOpenIndex?: number | number[] | null;
+  /**
+   * Whether the active item can be collapsed when `type` is `"single"`; forwarded to `AccordionRoot`.
+   *
+   * @default true
+   */
   collapsible?: boolean;
+  /**
+   * Visual style variant forwarded to `AccordionRoot` (`"default" | "card" | "bordered" | "surface"`).
+   *
+   * @default "surface"
+   */
   variant?: AccordionVariant;
+  /**
+   * Optional CSS class name forwarded to `AccordionRoot`.
+   */
   className?: string;
+  /**
+   * Optional CSS class name forwarded to each `AccordionItem`.
+   */
   itemClassName?: string;
+  /**
+   * Optional CSS class name forwarded to each `AccordionTrigger` rendering `item.question`.
+   */
   questionClassName?: string;
+  /**
+   * Optional CSS class name forwarded to each `AccordionContent` rendering `item.answer`.
+   */
   answerClassName?: string;
 }
 
 /**
- * High-level composable FAQ accordion component built on Radix `@/components/ui/accordion` primitives.
+ * High-level FAQ accordion component composing `AccordionRoot`, `AccordionItem`, `AccordionTrigger`, and `AccordionContent`.
+ *
+ * Accepts {@link FaqAccordionProps} and forwards `type` (`"single" | "multiple"`, `@default "single"`),
+ * `collapsible` (`@default true`), `variant` (`"default" | "card" | "bordered" | "surface"`, `@default "surface"`),
+ * `defaultOpenIndex` (`@default null`), and `className` to `AccordionRoot`, while applying `itemClassName`,
+ * `questionClassName`, and `answerClassName` to each item's respective subcomponents.
+ *
+ * @example
+ * ```tsx
+ * <FaqAccordion
+ *   items={[
+ *     { id: "billing", question: "How does billing work?", answer: "Plans renew monthly." },
+ *     { id: "cancel", question: "Can I cancel anytime?", answer: "Yes, from account settings." },
+ *   ]}
+ *   type="single"
+ *   defaultOpenIndex={0}
+ *   collapsible
+ *   variant="surface"
+ * />
+ * ```
  */
 export const FaqAccordion = ({
   items,
