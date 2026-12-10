@@ -23,6 +23,7 @@ export {
   type SpecimenCardAspectRatio,
   type SpecimenCardContentVariantProps,
   type SpecimenCardMediaVariantProps,
+  type SpecimenCardOrientation,
   type SpecimenCardPadding,
   type SpecimenCardRootVariantProps,
   type SpecimenCardRounded,

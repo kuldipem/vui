@@ -1,10 +1,12 @@
 import { cn } from "cn";
-import type * as React from "react";
 
 import { sanitizeHref } from "@vedhaslabs/hooks";
 
 import { sectionGroupStyles } from "../sections/types";
-import { specimenCardMediaVariants, type SpecimenCardMediaVariantProps } from "./types";
+import { specimenCardMediaVariants } from "./types";
+
+import type { SpecimenCardMediaVariantProps } from "./types";
+import type * as React from "react";
 
 export type SpecimenCardMediaProps = SpecimenCardMediaVariantProps & {
   readonly href?: string;
@@ -15,14 +17,15 @@ export type SpecimenCardMediaProps = SpecimenCardMediaVariantProps & {
 /** Aspect-ratio media frame for specimen cards, optionally wrapped in a decorative link. */
 export const SpecimenCardMedia = ({
   aspectRatio = "video",
+  bordered = true,
   href,
   className,
   children,
 }: SpecimenCardMediaProps): React.JSX.Element => {
   const safeHref = sanitizeHref(href);
   const frameClassName = cn(
-    specimenCardMediaVariants({ aspectRatio }),
-    sectionGroupStyles.dividerBorder,
+    specimenCardMediaVariants({ aspectRatio, bordered }),
+    bordered && sectionGroupStyles.dividerBorder,
     className,
   );
 
@@ -35,7 +38,7 @@ export const SpecimenCardMedia = ({
         aria-hidden="true"
         className={cn(
           frameClassName,
-          "block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset",
+          "block cursor-pointer focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
           sectionGroupStyles.focusRing,
         )}
       >

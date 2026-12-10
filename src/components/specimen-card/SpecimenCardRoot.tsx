@@ -1,6 +1,9 @@
 import { cn } from "cn";
+
+import { specimenCardRootVariants } from "./types";
+
+import type { SpecimenCardRootVariantProps } from "./types";
 import type * as React from "react";
-import { specimenCardRootVariants, type SpecimenCardRootVariantProps } from "./types";
 
 export type SpecimenCardRootProps = SpecimenCardRootVariantProps & {
   readonly className?: string;
@@ -10,6 +13,7 @@ export type SpecimenCardRootProps = SpecimenCardRootVariantProps & {
 /** Composable specimen card root container with CVA surface and radius variants. */
 export const SpecimenCardRoot = ({
   variant = "default",
+  orientation = "vertical",
   rounded = "2xl",
   className,
   children,
@@ -17,7 +21,8 @@ export const SpecimenCardRoot = ({
   <article
     data-slot="specimen-card"
     data-variant={variant ?? "default"}
-    className={cn(specimenCardRootVariants({ variant, rounded }), className)}
+    data-orientation={orientation ?? "vertical"}
+    className={cn(specimenCardRootVariants({ variant, orientation, rounded }), className)}
   >
     {children}
   </article>

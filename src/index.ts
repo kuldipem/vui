@@ -85,6 +85,18 @@ export {
   FieldTitle,
 } from "./components/ui/field";
 export { Input } from "./components/ui/input";
+export {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemGroup,
+  ItemHeader,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+} from "./components/ui/item";
 export { Label } from "./components/ui/label";
 export {
   NativeSelect,
@@ -210,6 +222,11 @@ export {
   type PageHeroFigure,
   type PageHeroSectionProps,
 } from "./components/sections/PageHeroSection";
+export {
+  ParallaxHeroSlider,
+  type ParallaxHeroSlide,
+  type ParallaxHeroSliderProps,
+} from "./components/sections/ParallaxHeroSlider";
 export {
   PageBreadcrumb,
   type PageBreadcrumbItem,
@@ -347,6 +364,7 @@ export {
   type SpecimenCardKickerProps,
   type SpecimenCardMediaProps,
   type SpecimenCardMediaVariantProps,
+  type SpecimenCardOrientation,
   type SpecimenCardPadding,
   type SpecimenCardRootProps,
   type SpecimenCardRootVariantProps,
