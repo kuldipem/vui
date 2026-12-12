@@ -63,7 +63,8 @@
       "./pipaliya.css": "./src/styles/pipaliya.css",
       "./portfolio.css": "./src/styles/portfolio.css"
     },
-    "access": "public"
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
     "build": "vp pack",
